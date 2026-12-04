@@ -4,7 +4,7 @@
 
 ## Changes from N4FFF's 1.0.8
 
-Bands: the band is chosen at build time with N4FFF's BAND_xx lines near the top of usdx.ino (20 m when none is on; 40, 30, 20, 17, 15, 12 and 10 m are available). The WSPR frequency and the preset factory slots follow that choice. Only 20 m and 40 m hex files are released, and only 20 m has been tried by me; the other bands have not been on a radio.
+Bands: the band is chosen at build time with N4FFF's `BAND_xx` lines near the top of `usdx.ino` (20 m when none is on; 40, 30, 20, 17, 15, 12 and 10 m are available). The WSPR frequency and the preset factory slots follow that choice. Only 20 m and 40 m hex files are released, and only 20 m has been tried by me; the other bands have not been on a radio.
 
 WSPR beacon (`WSPR_BEACON`): stand-alone beacon on the band's WSPR frequency (14.0971 MHz on 20 m, 7.0401 MHz on 40 m; `WSPR_FREQ` has a value for every `BAND_xx`). Menu 5.0 WSPR Menu opens 5.1 Call, 5.2 Grid, 5.3 Power, 5.4 TX %, 5.5 Offset (-90 to +90 Hz or Random), 5.6 Max TX and 5.7 Beacon. Manual sync with SELECT on an even minute; the display shows only beacon data; any button or PTT stops it; clicking 5.7 arms it and closes the menu (it transmits only after the SELECT sync click); `WSPR done` after the last transmission. See [wspr-beacon.md](wspr-beacon.md).
 
