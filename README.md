@@ -1,8 +1,8 @@
 # Pebble HF firmware: N0ASL fork
 
-An unofficial fork of N4FFF's [Pebble HF firmware](https://github.com/mspiceland/usdx-pebblehf), adding a stand-alone WSPR beacon, frequency presets, a TX timeout and menu wrap. I'm maintaining these additions and bringing the fork up to date when N4FFF releases a new version (currently 1.0.8). Changes to the rest of the firmware come from N4FFF's project, so please inform them of any upstream issues.
+An unofficial fork of N4FFF's [Pebble HF firmware](https://github.com/mspiceland/usdx-pebblehf), adding a stand-alone WSPR beacon, frequency presets, a TX timeout and menu wrap. *I'm maintaining these additions and bringing the fork up to date when N4FFF releases a new version (currently 1.0.8).* Changes to the rest of the firmware come from N4FFF's project, so please inform them of any upstream issues.
 
-I only have a 20m Pebble, so that's the band I test on. The 40m hex has been reported working by a 40m owner. Other bands can be built from source but haven't been tested to my knowledge.
+*I only have a 20m Pebble, so that's the band I test on. The 40m hex has been reported working by a 40m owner. Other bands can be built from source but haven't been tested to my knowledge.*
 
 **[Download the hex](https://github.com/N0ASL/pebblehf-firmware/releases/latest)** for your board's band, 20m or 40m. Flash it like any Pebble HF firmware (in the web updater, choose "Upload my own .hex file"). If the tuning knob turns backwards on your 40m radio, use the `-knob-reversed` file.
 
