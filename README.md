@@ -1,33 +1,25 @@
 # Pebble HF firmware: N0ASL fork
 
-An unofficial fork of N4FFF's [Pebble HF firmware](https://github.com/mspiceland/usdx-pebblehf), currently tracking 1.0.8 (N4FFF's band-selection code, the version WB2CBA publishes for the 20 m and 40 m boards; not yet a release on N4FFF's GitHub). It adds a stand-alone WSPR beacon, frequency presets, a TX timeout and menu wrap, each behind its own build switch. Hex files for 20 m (tried on a Pebble HF V2.5) and 40 m (built, **not yet tried on a radio**; see below).
+An unofficial fork of N4FFF's [Pebble HF firmware](https://github.com/mspiceland/usdx-pebblehf), adding a stand-alone WSPR beacon, frequency presets, a TX timeout and menu wrap. I'm maintaining these additions and bringing the fork up to date when N4FFF releases a new version (currently 1.0.8). Changes to the rest of the firmware come from N4FFF's project, so please inform them of any upstream issues.
 
-**[Download the ready-to-flash hex](https://github.com/N0ASL/pebblehf-firmware/releases/latest)** (pick the file for your board's band, 20 m or 40 m; plain hex, no bootloader; flash it the way you would any Pebble HF firmware, and if you use the web updater, choose "Upload my own .hex file")
-
-The previous release, 1.0.7-N0ASL (20 m only), is still on the [Releases page](https://github.com/N0ASL/pebblehf-firmware/releases).
+**[Download the hex](https://github.com/N0ASL/pebblehf-firmware/releases/latest)** for your board's band, 20 m or 40 m. Flash it like any Pebble HF firmware (in the web updater, choose "Upload my own .hex file"). If the tuning knob turns backwards on your radio, use the `-knob-reversed` file.
 
 [![Pebble HF firmware additions on YouTube](https://img.youtube.com/vi/kMhRi84KVA4/mqdefault.jpg)](https://youtu.be/kMhRi84KVA4)
 [Video walkthrough of the additions](https://youtu.be/kMhRi84KVA4)
 
 ## What's added
 
-- **WSPR beacon:** a stand-alone beacon that runs entirely in the radio, with no computer or GPS needed. Set your call, grid, power, TX % and max TX in the WSPR menu, then sync it by hand by clicking SELECT at the start of an even minute, using any clock you trust, such as a phone. It transmits on the band's WSPR frequency (14.0971 MHz on 20 m, 7.0401 MHz on 40 m). See [docs/wspr-beacon.md](docs/wspr-beacon.md).
-- **Frequency presets:** 8 slots, Select opens the picker, plus A/B swap with a Tuning Knob double click. See [docs/presets.md](docs/presets.md).
-- **TX Timeout:** menu 3.6, for manual key or PTT.
+- **WSPR beacon:** runs entirely in the radio, no computer or GPS. Set your call, grid and power in the WSPR menu, then click SELECT at the start of an even minute to sync. See [docs/wspr-beacon.md](docs/wspr-beacon.md).
+- **Frequency presets:** 8 slots. SELECT opens the picker; a Tuning Knob double-click swaps VFO A/B. See [docs/presets.md](docs/presets.md).
+- **TX Timeout:** menu 3.6, for a straight key or PTT.
 - **Menu wrap:** the menu scrolls round.
 
-**On the air:** on 19 Oct 2026 the beacon was spotted on WSPRnet by at least 233 stations in about an hour, from the West Coast to New England and out to Alaska (about 4,000 km), at about 4 W from 11 V and about 0.5 W on USB-C, into a 20 m whip. One day on one antenna, so a report of what happened and not a promise. See the [map and numbers](docs/wspr-beacon.md).
-
 > [!WARNING]
-> The beacon keys the PA for about 110 seconds per transmission and the PA has no heatsink. Keep tests short and attended, with a low TX % and a small Max TX, and read the heat and power note in [docs/wspr-beacon.md](docs/wspr-beacon.md) first.
+> Each beacon transmission keys the PA for about 110 seconds, and the PA has no heatsink. Keep tests short and attended; see the heat and power note in [docs/wspr-beacon.md](docs/wspr-beacon.md).
 
-## Building and options
+## Building
 
-Everything above is on by default, and the start-up self-test (`DIAG`) is off to make room. Each feature can be switched off in `usdx.ino`; with all of them off and `DIAG` on, the build is identical to N4FFF's 1.0.8. You can also keep `DIAG` and run the WSPR beacon on its own (about 30.7 KB). Sizes, switches and the full change list are in [docs/firmware.md](docs/firmware.md). A tentative operating guide is in [docs/field-guide.md](docs/field-guide.md).
-
-**Other bands.** The band is chosen when the firmware is built, with N4FFF's `BAND_xx` lines near the top of `usdx.ino` (20 m when none is on). The fork's WSPR frequency and preset factory slots follow that choice. Only 20 m and 40 m hex files are released. For a 30, 17, 15, 12 or 10 m board, turn on the matching line (for example `#define BAND_17M 1`) and build: the WSPR frequency is already set for every band, and the presets start empty. Those builds have not been tried on any radio.
-
-**40 m: not yet tried on a radio.** The 40 m hex is the same code as the 20 m one with only the band line changed, and with the fork's switches off it is byte-identical to N4FFF's 1.0.8 for 40 m. The beacon's 40 m frequency was checked by replaying the firmware's Si5351 arithmetic (every tone within about 0.05 Hz of where it should be, tighter than on 20 m), but nobody has run it on a 40 m board yet. The maintainer has no 40 m radio and isn't planning to get one, so this build depends on reports from 40 m owners. If you have one, a short report would be very welcome: does it tune and receive normally, and does the beacon decode in WSJT-X or show up on WSPRnet? Open an issue on this repo. Always build for the band your board's filters are made for; a build for the wrong band can transmit strong harmonics.
+Each addition has its own switch near the top of `usdx.ino`. With them all off, the build matches N4FFF's 1.0.8. For other bands, turn on the matching `BAND_xx` line and build (untested). Build only for the band your board's filters are made for. Details are in [docs/firmware.md](docs/firmware.md).
 
 Credits: Pebble HF hardware by Barbaros Asuroglu WB2CBA; firmware by Mike N4FFF (with Becky N4BKY); original uSDX by Guido PE1NNZ. MIT license, see [LICENSE](LICENSE).
 
