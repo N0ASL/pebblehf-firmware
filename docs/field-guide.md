@@ -8,7 +8,7 @@
 
 ## At a glance
 
-Firmware 1.0.7-N0ASL on the 20 m Pebble HF (14.000–14.350 MHz; USB, LSB, CW, FM, AM). Three controls do everything: the Tuning Knob (turn and press), MENU (left) and SELECT (right).
+Firmware 1.0.7-N0ASL on the 20m Pebble HF (14.000–14.350 MHz; USB, LSB, CW, FM, AM). Three controls do everything: the Tuning Knob (turn and press), MENU (left) and SELECT (right).
 
 | Control | Action | What it does |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Power it from 13.8 V for about 5 W, or from USB-C for about 1 W (USB-C carries p
 | Tune | Turn the knob. Short press = bigger step, long press = smaller step (10 MHz down to 1 Hz). Changing mode or VFO sets 1 kHz for SSB and 500 Hz for CW. |
 | Volume | Press and turn the knob, 0 to 16. |
 | Filter width | Double-click SELECT. SSB: Full, 3000, 2400, 1800 Hz. CW: 500, 200, 100, 50 Hz. |
-| Mode | Menu 1.2: LSB, USB, CW, FM or AM. SELECT does not change mode in this build. USB is the normal voice mode on 20 m. |
+| Mode | Menu 1.2: LSB, USB, CW, FM or AM. SELECT does not change mode in this build. USB is the normal voice mode on 20m. |
 | RIT | Long press SELECT; the step drops to 10 Hz. Long press again to turn RIT off and swap VFOs. |
 | Digital modes | External USB sound card. Menu 3.1 VOX on, 3.2 Noise Gate 50. For a first test, turn 2.8 Practice on so nothing is transmitted. |
 
@@ -66,7 +66,7 @@ The picker does not open inside a menu or while the WSPR beacon is running.
 
 Set your call, grid and power once, start the beacon, then click SELECT at the start of an even minute. Check the signal on a second receiver running WSJT-X (dial 14.0956 MHz USB; the signal sits near 1500 Hz audio).
 
-For an idea of what to expect: on 19 Oct 2026 the beacon ran at about 4 W from 11 V and about 0.5 W on USB-C into a 20 m whip, and was spotted on WSPRnet by at least 233 stations across the US, Canada and Alaska. The map is in [`wspr-beacon.md`](wspr-beacon.md).
+For an idea of what to expect: on 19 Oct 2026 the beacon ran at about 4 W from 11 V and about 0.5 W on USB-C into a 20m whip, and was spotted on WSPRnet by at least 233 stations across the US, Canada and Alaska. The map is in [`wspr-beacon.md`](wspr-beacon.md).
 
 One-time setup in menu 5.0 WSPR Menu (click to open); the settings are saved:
 
